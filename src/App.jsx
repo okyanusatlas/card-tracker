@@ -100,80 +100,88 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>♠ ♥ Card Tracker ♦ ♣</h1>
-        <div className="stats">
-          <span className="counter">
-            Played: <strong>{playedCards.length}</strong> / 52
-          </span>
-          <button
-            onClick={requestReset}
-            className="reset-btn"
-            disabled={playedCards.length === 0}
-          >
-            Reset
-          </button>
+        <div className="header-inner">
+          <h1>♠ ♥ Card Tracker ♦ ♣</h1>
+          <div className="stats">
+            <span className="counter">
+              Played: <strong>{playedCards.length}</strong> / 52
+            </span>
+            <button
+              onClick={requestReset}
+              className="reset-btn"
+              disabled={playedCards.length === 0}
+            >
+              Reset
+            </button>
+          </div>
         </div>
       </header>
 
       <section className="top-section">
-        <div className="section-header">
-          <h2>All Cards</h2>
-          <span className="hint">Tap a card to mark it as played</span>
-        </div>
-        <div className="card-grid">
-          {SUITS.map(suit => (
-            <div key={suit.name} className="suit-row">
-              <div className={`suit-label ${suit.color}`}>
-                <span className="suit-symbol">{suit.symbol}</span>
-                <span className="suit-name">{suit.name}</span>
-                <span className="suit-count">
-                  {playedBySuit(suit.name)}/13
-                </span>
-              </div>
-              <div className="cards-in-row">
-                {RANKS.map(rank => {
-                  const isPlayed = playedKeys.has(cardKey(suit.name, rank))
-                  return (
-                    <button
-                      key={rank}
-                      onClick={() => playCard(suit, rank)}
-                      disabled={isPlayed}
-                      className={`card ${suit.color} ${isPlayed ? 'played' : ''}`}
-                      aria-label={`${rank} of ${suit.name}${isPlayed ? ' (already played)' : ''}`}
-                    >
-                      <span className="card-rank">{rank}</span>
-                      <span className="card-suit">{suit.symbol}</span>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
+        <div className="section-inner">
+          <div className="section-header">
+            <h2>All Cards</h2>
+            <span className="hint">Tap a card to mark it as played</span>
+          </div>
+          <div className="card-grid">
+            {SUITS.map(suit => {
+              const count = playedBySuit(suit.name)
+              const complete = count === RANKS.length
+              return (
+                <div key={suit.name} className="suit-row">
+                  <div className={`suit-label ${suit.color} ${complete ? 'complete' : ''}`}>
+                    <span className="suit-symbol">{suit.symbol}</span>
+                    <span className="suit-name">{suit.name}</span>
+                    <span className="suit-count">{count}/13</span>
+                  </div>
+                  <div className="cards-in-row">
+                    {RANKS.map(rank => {
+                      const isPlayed = playedKeys.has(cardKey(suit.name, rank))
+                      return (
+                        <button
+                          key={rank}
+                          onClick={() => playCard(suit, rank)}
+                          disabled={isPlayed}
+                          className={`card ${suit.color} ${isPlayed ? 'played' : ''}`}
+                          aria-label={`${rank} of ${suit.name}${isPlayed ? ' (already played)' : ''}`}
+                        >
+                          <span className="card-rank">{rank}</span>
+                          <span className="card-suit">{suit.symbol}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
 
       <section className="bottom-section">
-        <div className="section-header">
-          <h2>Played Cards ({playedCards.length})</h2>
-          <span className="hint">Tap a card to undo</span>
-        </div>
-        <div className="played-grid">
-          {playedCards.length === 0 ? (
-            <p className="empty">No cards played yet.</p>
-          ) : (
-            playedCards.map(card => (
-              <button
-                key={cardKey(card.suitName, card.rank)}
-                onClick={() => unplayCard(card.suitName, card.rank)}
-                className={`card played-card ${card.color}`}
-                aria-label={`Undo ${card.rank} of ${card.suitName}`}
-              >
-                <span className="card-order">#{card.order}</span>
-                <span className="card-rank">{card.rank}</span>
-                <span className="card-suit">{card.symbol}</span>
-              </button>
-            ))
-          )}
+        <div className="section-inner">
+          <div className="section-header">
+            <h2>Played Cards ({playedCards.length})</h2>
+            <span className="hint">Tap a card to undo</span>
+          </div>
+          <div className="played-grid">
+            {playedCards.length === 0 ? (
+              <p className="empty">No cards played yet.</p>
+            ) : (
+              playedCards.map(card => (
+                <button
+                  key={cardKey(card.suitName, card.rank)}
+                  onClick={() => unplayCard(card.suitName, card.rank)}
+                  className={`card played-card ${card.color}`}
+                  aria-label={`Undo ${card.rank} of ${card.suitName}`}
+                >
+                  <span className="card-order">#{card.order}</span>
+                  <span className="card-rank">{card.rank}</span>
+                  <span className="card-suit">{card.symbol}</span>
+                </button>
+              ))
+            )}
+          </div>
         </div>
       </section>
 

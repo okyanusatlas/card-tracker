@@ -23,22 +23,37 @@ body {
   height: 100dvh;
 }
 
+/* ---------- Layout container width ---------- */
+
+:root {
+  --content-max: 1080px;
+  --label-width: 150px;
+}
+
+/* ---------- Header ---------- */
+
 .header {
   background: rgba(0, 0, 0, 0.4);
-  padding: 0.85rem 1.5rem;
-  padding-top: max(0.85rem, env(safe-area-inset-top));
+  padding: 0.9rem 1.5rem;
+  padding-top: max(0.9rem, env(safe-area-inset-top));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.header-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-  flex-shrink: 0;
   flex-wrap: wrap;
 }
 
 .header h1 {
-  font-size: 1.25rem;
-  letter-spacing: 0.5px;
+  font-size: 1.3rem;
+  letter-spacing: 0.4px;
+  font-weight: 700;
 }
 
 .stats {
@@ -48,16 +63,19 @@ body {
 }
 
 .counter {
-  font-size: 0.95rem;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 0.4rem 0.85rem;
-  border-radius: 20px;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
   white-space: nowrap;
+  letter-spacing: 0.2px;
 }
 
 .counter strong {
   color: #ffd54f;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  font-weight: 700;
 }
 
 .reset-btn {
@@ -65,28 +83,36 @@ body {
   background: #c0392b;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
   font-size: 0.9rem;
-  transition: background 0.15s, transform 0.15s;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
   min-height: 38px;
+  letter-spacing: 0.2px;
 }
 
 .reset-btn:hover:not(:disabled) {
   background: #e74c3c;
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.35);
+}
+
+.reset-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .reset-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: not-allowed;
 }
+
+/* ---------- Sections ---------- */
 
 .top-section,
 .bottom-section {
   flex: 1 1 50%;
-  padding: 1rem 1.5rem;
+  padding: 1.1rem 1.5rem;
   overflow-y: auto;
   min-height: 0;
   -webkit-overflow-scrolling: touch;
@@ -99,14 +125,19 @@ body {
 
 .bottom-section {
   background: rgba(0, 0, 0, 0.25);
-  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-bottom: max(1.1rem, env(safe-area-inset-bottom));
+}
+
+.section-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
 }
 
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.95rem;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
@@ -115,6 +146,7 @@ body {
   font-size: 1rem;
   color: #ffd54f;
   font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
 .hint {
@@ -123,61 +155,78 @@ body {
   font-style: italic;
 }
 
+/* ---------- Card grid ---------- */
+
 .card-grid {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .suit-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 
 .suit-label {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
   align-items: center;
-  gap: 0.5rem;
-  min-width: 130px;
-  background: white;
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
+  gap: 0.55rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f3f3 100%);
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
   font-weight: 700;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  width: 100%;
+  min-width: 0;
 }
 
 .suit-label.red { color: #d32f2f; }
 .suit-label.black { color: #1a1a1a; }
 
 .suit-symbol {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   line-height: 1;
+  text-align: center;
 }
 
 .suit-name {
-  font-size: 0.9rem;
-  flex: 1;
+  font-size: 0.92rem;
+  letter-spacing: 0.2px;
 }
 
 .suit-count {
   font-size: 0.75rem;
-  color: rgba(0, 0, 0, 0.5);
-  font-weight: 500;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.suit-label.complete {
+  background: linear-gradient(180deg, #d4f3df 0%, #a4dcb6 100%);
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.suit-label.complete .suit-count {
+  color: #1f6b3a;
 }
 
 .cards-in-row {
-  display: flex;
-  gap: 0.35rem;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 0.4rem;
 }
 
 .card {
   background: white;
-  border: 2px solid #d0d0d0;
-  border-radius: 6px;
-  width: 46px;
-  height: 64px;
+  border: 2px solid #d8d8d8;
+  border-radius: 7px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -185,75 +234,95 @@ body {
   cursor: pointer;
   font-weight: 700;
   font-family: inherit;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, background 0.2s ease;
   padding: 0;
   position: relative;
   user-select: none;
-  flex-shrink: 0;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .card.red { color: #d32f2f; }
 .card.black { color: #1a1a1a; }
 
 .card:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4);
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
   border-color: #4caf50;
+  z-index: 2;
 }
 
 .card:active:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(-1px) scale(1.01);
 }
 
 .card.played {
-  opacity: 0.18;
+  opacity: 0.16;
   cursor: not-allowed;
-  background: #444;
-  border-color: #333;
+  background: #3a3a3a;
+  border-color: #2a2a2a;
   filter: grayscale(1);
+  box-shadow: none;
 }
 
 .card-rank {
-  font-size: 1rem;
+  font-size: clamp(0.78rem, 1.1vw, 1.05rem);
   line-height: 1;
 }
 
 .card-suit {
-  font-size: 1.15rem;
+  font-size: clamp(0.85rem, 1.2vw, 1.2rem);
   line-height: 1;
-  margin-top: 2px;
+  margin-top: 3px;
 }
+
+/* ---------- Played cards ---------- */
 
 .played-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
   align-content: flex-start;
 }
 
 .played-card {
-  width: 50px;
-  height: 70px;
+  width: 56px;
+  aspect-ratio: 5 / 7;
+  height: auto;
+  animation: card-enter 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
 .played-card:hover:not(:disabled) {
   border-color: #f44336 !important;
-  box-shadow: 0 5px 12px rgba(244, 67, 54, 0.4);
+  box-shadow: 0 6px 14px rgba(244, 67, 54, 0.35);
+  transform: translateY(-3px) scale(1.05);
 }
 
 .card-order {
   position: absolute;
-  top: 2px;
-  left: 4px;
+  top: 3px;
+  left: 5px;
   font-size: 0.62rem;
-  color: rgba(0, 0, 0, 0.45);
+  color: rgba(0, 0, 0, 0.4);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .empty {
   color: rgba(255, 255, 255, 0.5);
   font-style: italic;
-  padding: 1rem;
+  padding: 0.5rem 0;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 /* ---------- Modal ---------- */
@@ -350,9 +419,15 @@ body {
 /* ---------- Mobile ---------- */
 
 @media (max-width: 720px) {
+  :root {
+    --content-max: 100%;
+  }
+
   .header {
-    padding: 0.6rem 0.85rem;
-    padding-top: max(0.6rem, env(safe-area-inset-top));
+    padding: 0.65rem 0.9rem;
+    padding-top: max(0.65rem, env(safe-area-inset-top));
+  }
+  .header-inner {
     gap: 0.5rem;
   }
   .header h1 {
@@ -366,7 +441,7 @@ body {
   }
   .counter {
     font-size: 0.85rem;
-    padding: 0.35rem 0.7rem;
+    padding: 0.35rem 0.8rem;
   }
   .reset-btn {
     padding: 0.45rem 0.95rem;
@@ -376,7 +451,7 @@ body {
 
   .top-section,
   .bottom-section {
-    padding: 0.7rem 0.85rem;
+    padding: 0.75rem 0.9rem;
   }
   .section-header {
     margin-bottom: 0.55rem;
@@ -389,23 +464,21 @@ body {
   }
 
   .card-grid {
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
+  /* Stack: label above cards row */
   .suit-row {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.3rem;
+    grid-template-columns: 1fr;
+    gap: 0.32rem;
   }
   .suit-label {
-    width: 100%;
-    min-width: 0;
-    padding: 0.32rem 0.65rem;
-    border-radius: 5px;
+    grid-template-columns: 1.3rem 1fr auto;
+    padding: 0.32rem 0.7rem;
+    border-radius: 6px;
   }
   .suit-symbol {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
   .suit-name {
     font-size: 0.85rem;
@@ -414,31 +487,21 @@ body {
     font-size: 0.72rem;
   }
 
-  /* Pack all 13 cards into a single row using CSS grid */
   .cards-in-row {
-    display: grid;
-    grid-template-columns: repeat(13, minmax(0, 1fr));
     gap: 3px;
-    width: 100%;
   }
+
   .top-section .card {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 5 / 7;
     border-radius: 4px;
     border-width: 1.5px;
     padding: 1px;
-    min-width: 0;
   }
   .top-section .card-rank {
     font-size: 0.78rem;
-    line-height: 1;
   }
-  /* Suit symbol is redundant on mobile (suit is the row label); hide to free space */
   .top-section .card-suit {
     display: none;
   }
-  /* Subtle suit color tint on the inner card for visual cue */
   .top-section .card.red {
     background: linear-gradient(180deg, #fff 60%, #ffe9e9 100%);
   }
@@ -446,31 +509,32 @@ body {
     background: linear-gradient(180deg, #fff 60%, #ececec 100%);
   }
   .top-section .card.played {
-    background: #444;
+    background: #3a3a3a;
+  }
+  /* Mobile hover should not over-scale (no hover anyway, but just in case) */
+  .top-section .card:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
   }
 
-  /* Played cards stay full-card visual so user sees suit at a glance */
+  /* Played cards: full visual */
   .played-grid {
-    gap: 0.3rem;
+    gap: 0.32rem;
   }
   .played-card {
     width: 44px;
-    height: 62px;
-    border-radius: 5px;
   }
   .played-card .card-order {
     font-size: 0.55rem;
-    top: 1px;
+    top: 2px;
     left: 3px;
   }
   .played-card .card-rank {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
   }
   .played-card .card-suit {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
-  /* Modal: full-width buttons, bigger tap targets */
   .modal {
     padding: 1.25rem;
     border-radius: 12px;
@@ -494,7 +558,7 @@ body {
   }
 }
 
-/* Landscape mobile: ensure cards don't get too tall */
+/* Landscape mobile */
 @media (max-height: 520px) and (orientation: landscape) {
   .header h1 {
     width: auto;
