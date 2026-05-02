@@ -55,9 +55,24 @@ function ConfirmModal({ open, title, message, confirmLabel, cancelLabel, onConfi
   )
 }
 
+const PLAYED_EXPANDED_KEY = 'cardTracker.playedExpanded'
+
 export default function App() {
   const [playedCards, setPlayedCards] = useState([])
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [playedExpanded, setPlayedExpanded] = useState(() => {
+    if (typeof window === 'undefined') return true
+    const stored = window.localStorage.getItem(PLAYED_EXPANDED_KEY)
+    return stored === null ? true : stored === 'true'
+  })
+
+  const togglePlayed = () => {
+    setPlayedExpanded(prev => {
+      const next = !prev
+      try { window.localStorage.setItem(PLAYED_EXPANDED_KEY, String(next)) } catch {}
+      return next
+    })
+  }
 
   const playedKeys = new Set(playedCards.map(c => cardKey(c.suitName, c.rank)))
 
@@ -158,13 +173,38 @@ export default function App() {
         </div>
       </section>
 
-      <section className="bottom-section">
+      <section className={`bottom-section ${playedExpanded ? '' : 'collapsed'}`}>
         <div className="section-inner">
-          <div className="section-header">
-            <h2>Played Cards ({playedCards.length})</h2>
-            <span className="hint">Tap a card to undo</span>
-          </div>
-          <div className="played-grid">
+          <button
+            className="section-toggle"
+            onClick={togglePlayed}
+            aria-expanded={playedExpanded}
+            aria-controls="played-grid"
+          >
+            <span className="section-title">
+              <svg
+                className="chevron"
+                width="11"
+                height="11"
+                viewBox="0 0 11 11"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 4 L5.5 7 L8.5 4"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <h2>Played Cards ({playedCards.length})</h2>
+            </span>
+            <span className="hint">
+              {playedExpanded ? 'Tap a card to undo' : 'Tap to expand'}
+            </span>
+          </button>
+          <div id="played-grid" className="played-grid">
             {playedCards.length === 0 ? (
               <p className="empty">No cards played yet.</p>
             ) : (
