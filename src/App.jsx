@@ -100,7 +100,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>♠ ♥ Batak Card Tracker ♦ ♣</h1>
+        <h1>♠ ♥ Card Tracker ♦ ♣</h1>
         <div className="stats">
           <span className="counter">
             Played: <strong>{playedCards.length}</strong> / 52
